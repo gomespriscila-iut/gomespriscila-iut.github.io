@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Priscila Gomes da Silva : parcours, études, compétences et réalisations.">
+  <title>Portfolio | Priscila Gomes da Silva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --noir: #171316;
+      --noir-doux: #211b20;
+      --rose: #d98da8;
+      --rose-clair: #f2cbd9;
+      --blanc: #fff8fb;
+      --gris: #c8bbc1;
+      --carte: #261f25;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body { background: var(--noir); color: var(--blanc); font-family: 'DM Sans', sans-serif; line-height: 1.7; }
+    a { color: var(--rose-clair); text-decoration: none; transition: color .25s ease, background .25s ease, transform .25s ease; }
+    a:hover { color: white; }
+    img { max-width: 100%; display: block; }
+    .navigation { position: sticky; top: 0; z-index: 100; background: rgba(23,19,22,.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(217,141,168,.22); }
+    .navigation-interieur { max-width: 1180px; margin: auto; padding: 14px 5%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font-weight: 700; letter-spacing: 2px; color: var(--rose-clair); white-space: nowrap; }
+    .menu { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 18px; list-style: none; }
+    .menu a { color: var(--blanc); font-size: .82rem; }
+    .menu a:hover { color: var(--rose); }
+    .hero { min-height: 88vh; display: grid; place-items: center; padding: 80px 6%; background: radial-gradient(circle at 75% 30%, rgba(166,77,104,.22), transparent 35%), linear-gradient(135deg, #171316, #2a2028); }
+    .hero-interieur { width: min(1120px, 100%); display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 70px; }
+    .surtitre { color: var(--rose); text-transform: uppercase; letter-spacing: 3px; font-size: .78rem; font-weight: 700; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 7vw, 5.8rem); margin: 16px 0 20px; }
+    h1 span { color: var(--rose); display: block; }
+    .hero p { max-width: 610px; color: var(--gris); font-size: 1.05rem; }
+    .boutons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .bouton { display: inline-block; padding: 12px 22px; border: 1px solid var(--rose); border-radius: 4px; font-weight: 700; font-size: .9rem; }
+    .bouton.principal { background: var(--rose); color: var(--noir); }
+    .bouton:hover { transform: translateY(-3px); background: var(--rose-clair); color: var(--noir); }
+    .portrait { width: min(340px, 100%); aspect-ratio: 4 / 5; object-fit: cover; object-position: center; border-radius: 180px 180px 12px 12px; border: 5px solid rgba(217,141,168,.55); box-shadow: 0 25px 70px rgba(0,0,0,.35); margin: auto; }
+    .section { padding: 100px 6%; }
+    .section:nth-of-type(even) { background: var(--noir-doux); }
+    .conteneur { width: min(1100px, 100%); margin: auto; }
+    .entete-section { margin-bottom: 42px; }
+    .entete-section h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.1rem); margin-top: 10px; }
+    .entete-section h2::after { content: ''; display: block; width: 68px; height: 3px; background: var(--rose); margin-top: 17px; }
+    .texte { color: var(--gris); max-width: 850px; }
+    .texte p + p { margin-top: 16px; }
+    .lien-document { display: inline-block; margin-top: 7px; border-bottom: 1px solid var(--rose); font-weight: 700; }
+    .grille-infos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 34px; }
+    .bloc { background: var(--carte); border: 1px solid rgba(217,141,168,.2); padding: 25px; border-radius: 10px; }
+    .bloc h3 { color: var(--rose-clair); margin-bottom: 10px; font-size: 1.12rem; }
+    .bloc p, .bloc li { color: var(--gris); }
+    .bloc ul { padding-left: 20px; }
+    .grille-projets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .projet { overflow: hidden; border-radius: 10px; background: var(--carte); border: 1px solid rgba(217,141,168,.2); transition: transform .25s ease, border-color .25s ease; }
+    .projet:hover { transform: translateY(-6px); border-color: var(--rose); }
+    .projet a.image-projet { display: block; border: 0; }
+    .projet img { width: 100%; height: 190px; object-fit: cover; background: #332831; }
+    .projet-texte { padding: 20px; }
+    .projet h3 { color: var(--rose-clair); margin-bottom: 9px; }
+    .projet p { color: var(--gris); font-size: .93rem; }
+    .etiquette { display: inline-block; margin-top: 14px; color: var(--rose); font-size: .75rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
+    .carte-pro { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .contact-grille { display: grid; grid-template-columns: .9fr 1.1fr; gap: 35px; }
+    .coordonnees p { margin: 12px 0; color: var(--gris); overflow-wrap: anywhere; }
+    .coordonnees strong { color: var(--rose-clair); }
+    .reseaux { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .reseaux a { border: 1px solid rgba(217,141,168,.5); border-radius: 30px; padding: 8px 15px; }
+    .reseaux a:hover { background: var(--rose); color: var(--noir); }
+    .carte { width: 100%; min-height: 330px; border: 1px solid rgba(217,141,168,.35); border-radius: 10px; }
+    footer { padding: 28px 6%; text-align: center; color: #9e8e96; font-size: .85rem; background: #120f12; }
+    .note { color: var(--rose); font-size: .82rem; margin-top: 14px; }
+    @media (max-width: 850px) {
+      .hero-interieur, .contact-grille { grid-template-columns: 1fr; text-align: center; }
+      .hero-interieur { gap: 38px; }
+      .hero p { margin: auto; }
+      .boutons { justify-content: center; }
+      .portrait { width: min(270px, 75%); }
+      .grille-projets { grid-template-columns: repeat(2, 1fr); }
+      .entete-section h2::after { margin-left: auto; margin-right: auto; }
+      .entete-section { text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .navigation-interieur { flex-direction: column; gap: 8px; }
+      .menu { justify-content: center; gap: 9px 14px; }
+      .menu a { font-size: .75rem; }
+      .hero { min-height: auto; padding-top: 70px; padding-bottom: 70px; }
+      .section { padding: 72px 6%; }
+      .grille-infos, .grille-projets, .carte-pro { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <nav class="navigation">
+    <div class="navigation-interieur">
+      <a class="logo" href="#accueil">PRISCILA.</a>
+      <ul class="menu">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#etudes">Études</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#projet-pro">Projet professionnel</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  
+  <header class="hero" id="accueil">
+    <div class="hero-interieur">
+      <div>
+        <p class="surtitre"></p>
+        <h1>Priscila <span>Gomes da Silva</span></h1>
+        <p>Étudiante à l'IUT de Montpellier-Sète, je vous invite à découvrir mon parcours, mes compétences, mes expériences et les réalisations qui témoignent de mon évolution.</p>
+        <div class="boutons">
+          <a class="bouton principal" href="#apropos">Découvrir mon profil</a>
+          <a class="bouton" href="#realisations">Voir mes réalisations</a>
+        </div>
+      </div>
+      <div>
+        
+        <img class="portrait" src="images/portrait.png" alt="Portrait de Priscila Gomes da Silva">
+      </div>
+    </div>
+  </header>
+  
+  
+<h3 class="surtitre">Ma vidéo de présentation</h3> <br/>
+<video controls preload="metadata" style="width: 100%; max-width: 800px; display: block; margin: 0 auto 2em auto; border-radius: 8px;">
+<source src="video.mp4" type="video/mp4" />
+
+</video>
+  <main>
+    
+    <section class="section" id="apropos">
+      <div class="conteneur">
+        <div class="entete-section">
+          <p class="surtitre">Quelques mots sur moi</p>
+          <h2>Qui suis-je ?</h2>
+        </div>
+        <div class="texte">
+         
+          <p>Je m'appelle Priscila Gomes da Silva et je suis actuellement étudiante à l'IUT de Montpellier-Sète. Curieuse, motivée et créative, j'aime apprendre, découvrir de nouveaux domaines et développer mes compétences à travers des projets variés. Ce site présente mon parcours, mon univers et les travaux que j'ai réalisés au cours de mes études et de mes expériences.</p>
+         
+          <p>Pour en savoir davantage sur mon parcours, mes formations et mes compétences, vous pouvez consulter mon <a class="lien-document" href="documents/CV-Priscila.pdf" target="_blank" rel="noopener">CV</a></p>
+          
+          <p>Je vous invite également à découvrir ma <a class="lien-document" href="documents/lettre-motivation.pdf" target="_blank" rel="noopener">lettre de motivation</a>
+      </div>
+    </section>
+
+    
+    <section class="section" id="etudes">
+      <div class="conteneur">
+        <div class="entete-section">
+          <p class="surtitre">Mon parcours</p>
+          <h2>Mes études et mes compétences</h2>
+        </div>
+        <div class="grille-infos">
+          <article class="bloc">
+            <h3>Ma formation actuelle</h3>
+            <p><strong>Formation :</strong> BUT Techniques de Commercialisation</p>
+            <p><strong>Établissement :</strong> IUT de Montpellier-Sète</p>
+            <p><strong>Année :</strong> 2025-2028</p>
+          </article>
+          <article class="bloc">
+            <h3>Les compétences développées</h3>
+            <ul>
+              <li>Outils bureautiques et traitement de données</li>
+              <li>Création graphique et communication visuelle</li>
+              <li>Initiation à la création de pages web</li>
+              <li>Travail en équipe et gestion de projet</li>
+            </ul>
+          </article>
+          <article class="bloc">
+            <h3>Mes enseignements</h3>
+            <p>Marketing</p>
+            <p>Communication</p>
+            <p>Vente </p>
+          </article>
+          <article class="bloc">
+            <h3>Mon évolution</h3>
+           
+            <p>Au fil de ma formation, je développe progressivement des compétences techniques, organisationnelles et relationnelles que je peux mettre en pratique dans différents projets.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="realisations">
+      <div class="conteneur">
+        <div class="entete-section">
+          <p class="surtitre">Mes travaux et apprentissages</p>
+          <h2>Mes réalisations</h2>
+          <p class="texte">Retrouvez ici une sélection de travaux réalisés lors de ma formation, lors de projets collectifs, de stages ou dans le cadre personnel. Pour plus de détails, cliquez sur les images ;)</p>
+        </div>
+        <div class="grille-projets">
+
+          <article class="projet">
+           
+            <a class="image-projet" href="documents/excel.xlsx" target="_blank" rel="noopener"><img src="documents/imageexcel.png" alt=" Excel"></a>
+            <div class="projet-texte"><h3>Excel</h3>
+              
+              <p>Présentation d'un travail réalisé sur Excel </p>
+              <span class="etiquette">Bureautique · Données</span></div>
+          </article>
+
+          <article class="projet">
+            
+            <a class="image-projet" href="https://canva.link/f6208aqp54bjkce" target="_blank" rel="noopener"><img src="documents/Jimmy choo.jpg" alt="Création réalisée sur Canva"></a>
+            <div class="projet-texte"><h3>Canva</h3>
+              <p>Présentation d'une création graphique réalisée sur Canva</p>
+              <span class="etiquette">Design · Créativité</span></div>
+          </article>
+
+          <article class="projet">
+            
+            <a class="image-projet" href="documents/gimp.jpg" target="_blank" rel="noopener"><img src="documents/gimp.jpg" alt="Montage réalisé avec GIMP"></a>
+            <div class="projet-texte"><h3>GIMP</h3>
+              
+              <p>Exemple de travail de montage réalisé </p>
+              <span class="etiquette">Image · Retouche</span></div>
+          </article>
+
+          <article class="projet">
+          
+            <a class="image-projet" href="documents/evalwebCoach_autonome/index1.html" target="_blank" rel="noopener"><img src="documents/logo.png" alt="Aperçu d'une page web créée en HTML"></a>
+            <div class="projet-texte"><h3>Projet HTML</h3>
+             
+              <p>Réalisation d'une page web en HTML </p>
+              <span class="etiquette">Web · HTML</span></div>
+          </article>
+
+          <article class="projet">
+         
+            <a class="image-projet" href="documents/Zesté.pdf" target="_blank" rel="noopener"><img src="documents/Zesté.png" alt="Illustration d'une situation d'apprentissage et d'évaluation"></a>
+            <div class="projet-texte"><h3>SAE Transversale</h3>
+          
+              <p>Cette SAE a fait le lien entre marketing et communication commerciale. En effet, lors de cette SAE nous avons réaliser toute une stratégie marketing ainsi que commerciale afin de lancer fictivement une bière au citron</p>
+              <span class="etiquette">Projet universitaire</span></div>
+          </article>
+
+          <article class="projet">
+            
+            <a class="image-projet" href="documents/rapportdestage.pdf" target="_blank" rel="noopener"><img src="documents/stage.jpg" alt="Illustration de mon expérience en stage"></a>
+            <div class="projet-texte"><h3>Stages</h3>
+              
+              <p>Présentation de mon expérience chez Iad Immobilier.</p>
+              <span class="etiquette">Expérience</span></div>
+          </article>
+
+          <article class="projet">
+            
+            <a class="image-projet" href="documents/laplume.pdf" target="_blank" rel="noopener"><img src="documents/plume.png" alt="Aperçu du journal du lycée"></a>
+            <div class="projet-texte"><h3>Journal du lycée</h3>
+              
+              <p>Un projet autour de la création visuel d'un journal. </p>
+              <br><span class="etiquette">Projet personnel · Rédaction</span></div>
+          </article>
+
+          
+        </div>
+      </div>
+    </section>
+
+   
+    <section class="section" id="projet-pro">
+      <div class="conteneur">
+        <div class="entete-section">
+          <p class="surtitre">Mes objectifs</p>
+          <h2>Mon projet professionnel</h2>
+        </div>
+        <div class="carte-pro">
+          <article class="bloc">
+            <h3>Ce que je souhaite faire</h3>
+        
+            <p>Intéréssé par la création de contenu, mon projet professionnel s'oriente vers le domaine de la communication digital et l'évènementiel sportif. Je souhaite approfondir mes connaissances et acquérir de l'expérience afin de construire progressivement mon avenir professionnel.</p>
+          </article>
+          <article class="bloc">
+            <h3>Mes objectifs</h3>
+           
+            <p>À court terme, je souhaite acquérir de nouvelles techniques et consolider mes connaissances. À plus long terme, j'aimerais gagner en experiences afin d'évoluer dans le secteur de l'évènementiel. Les expériences et les projets présentés sur ce site participent à cette progression.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <!--
+    <section class="section" id="experiences">
+      <div class="conteneur">
+        <div class="entete-section"><p class="surtitre">Mon expérience</p><h2>Expériences professionnelles</h2></div>
+        <div class="bloc"><h3>[Nom de l'expérience]</h3><p>[Dates, missions et compétences développées.]</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="voyages">
+      <div class="conteneur">
+        <div class="entete-section"><p class="surtitre">Mes découvertes</p><h2>Voyages et découvertes</h2></div>
+        <div class="bloc"><h3>[Destination]</h3><p>[Quelques lignes et une photo pour présenter cette expérience.]</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="loisirs">
+      <div class="conteneur">
+        <div class="entete-section"><p class="surtitre">En dehors des études</p><h2>Loisirs et centres d'intérêt</h2></div>
+        <div class="bloc"><p>[Présente ici tes loisirs, activités et centres d'intérêt.]</p></div>
+      </div>
+    </section>
+    -->
+
+   
+    <section class="section" id="contact">
+      <div class="conteneur">
+        <div class="entete-section">
+          <p class="surtitre">Échangeons</p>
+          <h2>Me contacter</h2>
+          <p class="texte">Pour toute question, demande d'information ou opportunité, vous pouvez me contacter grâce aux coordonnées ci-dessous.</p>
+        </div>
+        <div class="contact-grille">
+          <div class="coordonnees bloc">
+            
+            <p><strong>E-mail :</strong><br><a href="mailto:gsilva.prisca@gmail.com">gsilva.prisca@gmail.com</a></p>
+            <p><strong>Téléphone :</strong><br><a href="tel:+33766166192">+33 7 66 16 61 92</a></p>
+            <p><strong>Établissement :</strong><br>IUT de Montpellier-Sète</p>
+            <div class="reseaux">
+
+              <a href="https://www.linkedin.com/in/priscila-gomes-da-silva-452778353?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener">LinkedIn</a>
+              
+            </div>
+          </div>
+          <div>
+           
+            <iframe class="carte" src="https://www.google.com/maps?q=IUT%20Montpellier-S%C3%A8te&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte de l'IUT de Montpellier-Sète"></iframe>
+            <p class="note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p> 2026 — Priscila Gomes da Silva · Portfolio personnel</p>
+  </footer>
+
+</body>
+</html>

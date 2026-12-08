@@ -1,0 +1,22 @@
+h1{
+	text-align: center; 
+	text-decoration : underline;
+}
+
+#titre {
+	font-family: "Trenuchet MS", verdana, sans-serif;
+	text-decoration : none
+}
+.rose {color : pink;}
+.vert {color : green; }
+.noir {color : black; }
+.bleu {color : blue;}
+.violet {color : violet;}
+	
+table { 
+border-collapse: collapse;
+margin : 0;
+}
+
+th {
+	background color
